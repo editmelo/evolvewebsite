@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Volve LLC — Business Strategists & Consultants</title>
+  <link rel="icon" type="image/png" href="e-Volve Logo/e-Volve Logo-Big.png" />
+  <meta name="description" content="e-Volve LLC offers innovative business strategy, consulting, training, and talent development solutions. Over two decades of proven success across corporate, legal, trucking, and medical industries." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              pink: '#ff66c4',
+              purple: '#872b97',
+              'light-pink': '#fff4f9',
+              'dark-magenta': '#4a1a3d',
+              'gray-magenta': '#8a6d7c',
+            }
+          },
+          fontFamily: {
+            heading: ['"Barlow Condensed"', 'sans-serif'],
+            body: ['Barlow', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; color: #1a1a1a; overflow-x: hidden; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fff4f9; }
+    ::-webkit-scrollbar-thumb { background: #ff66c4; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #872b97; }
+
+    /* Heading font */
+    h1, h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+      -webkit-text-stroke: 2px currentColor;
+    }
+    h3, h4, h5, h6 {
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+      -webkit-text-stroke: 1.5px currentColor;
+    }
+    footer h4 {
+      -webkit-text-stroke: 0;
+    }
+    .service-card h3 {
+      -webkit-text-stroke: 0.5px currentColor;
+    }
+
+    /* Body text */
+    p, li, span, a, td { line-height: 1.7; }
+
+    /* Grain texture overlay */
+    .grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Hero grid pattern */
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(255, 102, 196, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 102, 196, 0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Animated gradient border */
+    .gradient-border {
+      position: relative;
+    }
+    .gradient-border::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #ff66c4, #872b97, #ff66c4);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 0%; }
+      50% { background-position: 100% 0%; }
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .float { animation: float 6s ease-in-out infinite; }
+    .float-delay { animation: float 6s ease-in-out 2s infinite; }
+    .float-delay-2 { animation: float 6s ease-in-out 4s infinite; }
+
+    /* Pulse glow on CTA */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 102, 196, 0.4); }
+      50% { box-shadow: 0 0 24px 4px rgba(255, 102, 196, 0.2); }
+    }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+    /* Service card hover */
+    .service-card {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -12px rgba(255, 102, 196, 0.15), 0 8px 16px -8px rgba(74, 26, 61, 0.08);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Nav shrink on scroll */
+    .nav-scrolled {
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.92) !important;
+      box-shadow: 0 4px 24px -4px rgba(74, 26, 61, 0.08);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Button hover */
+    .btn-primary {
+      background: linear-gradient(135deg, #ff66c4, #872b97);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 24px -4px rgba(255, 102, 196, 0.35);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid #872b97;
+      outline-offset: 3px;
+    }
+
+    .btn-outline {
+      border: 2px solid #ff66c4;
+      color: #ff66c4;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-outline:hover {
+      background: #ff66c4;
+      color: #fff;
+      transform: scale(1.03);
+      box-shadow: 0 8px 24px -4px rgba(255, 102, 196, 0.3);
+    }
+    .btn-outline:active { transform: scale(0.98); }
+    .btn-outline:focus-visible {
+      outline: 2px solid #872b97;
+      outline-offset: 3px;
+    }
+
+    /* Proficiency tags */
+    .prof-tag {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease;
+    }
+    .prof-tag:hover {
+      transform: scale(1.05);
+      background: #ff66c4;
+      color: #fff;
+    }
+
+    /* Tech logo grid */
+    .tech-item {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .tech-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px -6px rgba(255, 102, 196, 0.15);
+    }
+
+    /* Payment icon hover */
+    .payment-card {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .payment-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px -6px rgba(255, 102, 196, 0.18);
+    }
+
+    /* ===== Glow Card Effect ===== */
+    [data-glow] {
+      --glow-x: 50%;
+      --glow-y: 50%;
+      --glow-opacity: 0;
+      position: relative;
+      background: hsl(330 20% 97%);
+      border: 1px solid hsl(330 30% 90% / 0.4) !important;
+      border-radius: 16px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    /* Spotlight overlay that follows cursor */
+    [data-glow]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        350px circle at var(--glow-x) var(--glow-y),
+        rgba(255, 102, 196, 0.12),
+        transparent 60%
+      );
+      opacity: var(--glow-opacity);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glowing border that follows cursor */
+    [data-glow]::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: radial-gradient(
+        300px circle at var(--glow-x) var(--glow-y),
+        rgba(255, 102, 196, 0.55),
+        rgba(135, 43, 151, 0.3) 40%,
+        transparent 70%
+      );
+      opacity: var(--glow-opacity);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: -1;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      -webkit-mask-composite: xor;
+      padding: 2px;
+    }
+
+    /* Outer halo glow on hover */
+    [data-glow]:hover {
+      box-shadow:
+        0 0 30px -5px rgba(255, 102, 196, 0.15),
+        0 20px 40px -12px rgba(255, 102, 196, 0.12);
+    }
+
+    /* Dark variant for the purple CTA card */
+    [data-glow-dark] {
+      background: none;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    [data-glow-dark]::before {
+      background: radial-gradient(
+        350px circle at var(--glow-x) var(--glow-y),
+        rgba(255, 102, 196, 0.15),
+        transparent 60%
+      );
+    }
+    [data-glow-dark]:hover {
+      box-shadow:
+        0 0 30px -5px rgba(255, 102, 196, 0.2),
+        0 20px 40px -12px rgba(135, 43, 151, 0.2);
+    }
+
+    /* Decorative arrow element */
+    .arrow-decoration {
+      position: absolute;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    /* Particles container */
+    #hero-particles {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    #hero-particles canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* Orbit icon subtle pulse */
+    .orbit-icon {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .orbit-icon:hover {
+      transform: scale(1.15) !important;
+      box-shadow: 0 12px 28px -4px rgba(255, 102, 196, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-white font-body">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <img src="e-Volve Logo/e-Volve Logo-Big.png" alt="e-Volve LLC Logo" class="h-14 w-auto transition-transform duration-300 group-hover:scale-105" />
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#services" class="text-brand-dark-magenta font-bold text-[15px] hover:text-brand-pink transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-purple focus-visible:outline-offset-2">Services</a>
+          <a href="#about" class="text-brand-dark-magenta font-bold text-[15px] hover:text-brand-pink transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-purple focus-visible:outline-offset-2">About</a>
+          <a href="#ceo" class="text-brand-dark-magenta font-bold text-[15px] hover:text-brand-pink transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-purple focus-visible:outline-offset-2">Leadership</a>
+          <a href="#expertise" class="text-brand-dark-magenta font-bold text-[15px] hover:text-brand-pink transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-purple focus-visible:outline-offset-2">Expertise</a>
+          <a href="#consultation" class="text-brand-dark-magenta font-bold text-[15px] hover:text-brand-pink transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-purple focus-visible:outline-offset-2">Contact</a>
+          <a href="#consultation" class="btn-primary text-white font-bold px-6 py-2.5 rounded-full text-[15px] inline-block">Book Now</a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="menuBtn" class="lg:hidden flex flex-col gap-1.5 p-2 group focus-visible:outline-2 focus-visible:outline-brand-purple" aria-label="Toggle Menu">
+          <span class="block w-6 h-0.5 bg-brand-dark-magenta transition-transform duration-300 origin-center group-[.active]:rotate-45 group-[.active]:translate-y-2"></span>
+          <span class="block w-6 h-0.5 bg-brand-dark-magenta transition-opacity duration-300 group-[.active]:opacity-0"></span>
+          <span class="block w-6 h-0.5 bg-brand-dark-magenta transition-transform duration-300 origin-center group-[.active]:-rotate-45 group-[.active]:-translate-y-2"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-72 h-screen bg-white shadow-2xl z-50 p-8 pt-24 lg:hidden">
+      <button id="closeMenu" class="absolute top-6 right-6 p-2 focus-visible:outline-2 focus-visible:outline-brand-purple" aria-label="Close Menu">
+        <svg class="w-6 h-6 text-brand-dark-magenta" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="flex flex-col gap-6">
+        <a href="#services" class="mobile-link text-brand-dark-magenta font-bold text-lg hover:text-brand-pink transition-colors">Services</a>
+        <a href="#about" class="mobile-link text-brand-dark-magenta font-bold text-lg hover:text-brand-pink transition-colors">About</a>
+        <a href="#ceo" class="mobile-link text-brand-dark-magenta font-bold text-lg hover:text-brand-pink transition-colors">Leadership</a>
+        <a href="#expertise" class="mobile-link text-brand-dark-magenta font-bold text-lg hover:text-brand-pink transition-colors">Expertise</a>
+        <a href="#consultation" class="mobile-link text-brand-dark-magenta font-bold text-lg hover:text-brand-pink transition-colors">Contact</a>
+        <a href="#consultation" class="btn-primary text-white font-bold px-6 py-3 rounded-full text-center mt-4">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div id="menuOverlay" class="fixed inset-0 bg-black/30 z-40 hidden lg:hidden transition-opacity duration-300"></div>
+
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-brand-light-pink">
+    <!-- Particles container -->
+    <div id="hero-particles" class="absolute inset-0 z-0"></div>
+
+    <!-- Soft radial glows -->
+    <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full opacity-[0.08]" style="background: radial-gradient(circle, #ff66c4 0%, transparent 70%);"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full opacity-[0.06]" style="background: radial-gradient(circle, #872b97 0%, transparent 70%);"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left: Text -->
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-brand-pink/20 rounded-full px-4 py-1.5 mb-6">
+            <span class="w-2 h-2 rounded-full bg-brand-pink animate-pulse"></span>
+            <span class="text-brand-gray-magenta text-sm font-medium">Business Strategists & Consultants</span>
+          </div>
+          <h1 class="font-heading text-5xl sm:text-6xl lg:text-7xl font-800 text-brand-dark-magenta leading-[0.95] mb-6">
+            Your Business,<br/>
+            <span class="bg-gradient-to-r from-brand-pink to-brand-purple bg-clip-text text-transparent">e-Volved.</span>
+          </h1>
+          <p class="text-brand-gray-magenta text-lg lg:text-xl leading-relaxed mb-8 max-w-md">
+            Innovative solutions that drive your business' success — as defined by you. Over two decades of proven strategy, training, and talent development.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#consultation" class="btn-primary pulse-glow text-white font-semibold px-8 py-3.5 rounded-full text-base inline-flex items-center gap-2">
+              Book a Consultation
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#services" class="btn-outline font-semibold px-8 py-3.5 rounded-full text-base inline-flex items-center gap-2">
+              Our Services
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Orbital visual -->
+        <div class="relative hidden lg:flex justify-center items-center">
+          <div class="relative w-[480px] h-[480px]">
+            <!-- Outer ring -->
+            <div class="absolute inset-0 rounded-full border-2 border-brand-pink/12"></div>
+            <!-- Middle ring -->
+            <div class="absolute inset-8 rounded-full border border-brand-purple/10"></div>
+            <!-- Inner glow ring -->
+            <div class="absolute inset-16 rounded-full border border-brand-pink/8"></div>
+
+            <!-- Center logo with glow -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-52 h-52 rounded-full bg-gradient-to-br from-brand-pink/12 to-brand-purple/12 flex items-center justify-center backdrop-blur-sm border border-white/50 shadow-2xl shadow-brand-pink/15">
+                <img src="e-Volve Logo/Updated Logo/Pink & White.png" alt="e-Volve" class="w-36 h-36 object-contain float" />
+              </div>
+            </div>
+
+            <!-- Orbiting icons — evenly spaced at 0°, 60°, 120°, 180°, 240°, 300° around a 220px radius -->
+            <!-- 0° (top) -->
+            <div class="orbit-icon absolute w-13 h-13 rounded-2xl bg-white shadow-lg shadow-brand-pink/12 flex items-center justify-center float" style="top: 8px; left: 50%; transform: translateX(-50%); width: 52px; height: 52px;">
+              <svg class="w-6 h-6 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"/></svg>
+            </div>
+            <!-- 60° (top-right) -->
+            <div class="orbit-icon absolute w-12 h-12 rounded-2xl bg-white shadow-lg shadow-brand-purple/12 flex items-center justify-center float-delay" style="top: 68px; right: 32px; width: 48px; height: 48px;">
+              <svg class="w-5 h-5 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+            </div>
+            <!-- 120° (bottom-right) -->
+            <div class="orbit-icon absolute w-12 h-12 rounded-2xl bg-white shadow-lg shadow-brand-pink/12 flex items-center justify-center float-delay-2" style="bottom: 68px; right: 32px; width: 48px; height: 48px;">
+              <svg class="w-5 h-5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <!-- 180° (bottom) -->
+            <div class="orbit-icon absolute w-13 h-13 rounded-2xl bg-white shadow-lg shadow-brand-purple/12 flex items-center justify-center float" style="bottom: 8px; left: 50%; transform: translateX(-50%); width: 52px; height: 52px;">
+              <svg class="w-6 h-6 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+            </div>
+            <!-- 240° (bottom-left) -->
+            <div class="orbit-icon absolute w-12 h-12 rounded-2xl bg-white shadow-lg shadow-brand-pink/12 flex items-center justify-center float-delay" style="bottom: 68px; left: 32px; width: 48px; height: 48px;">
+              <svg class="w-5 h-5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+            </div>
+            <!-- 300° (top-left) -->
+            <div class="orbit-icon absolute w-12 h-12 rounded-2xl bg-white shadow-lg shadow-brand-purple/12 flex items-center justify-center float-delay-2" style="top: 68px; left: 32px; width: 48px; height: 48px;">
+              <svg class="w-5 h-5 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+        <span class="text-xs font-medium text-brand-gray-magenta tracking-widest uppercase">Scroll</span>
+        <div class="w-5 h-8 rounded-full border-2 border-brand-gray-magenta/40 flex items-start justify-center p-1">
+          <div class="w-1 h-2 rounded-full bg-brand-pink animate-bounce"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== SERVICES ==================== -->
+  <section id="services" class="py-24 lg:py-32 bg-white relative grain">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-brand-pink font-semibold text-sm tracking-widest uppercase mb-3 block">What We Do</span>
+        <h2 class="font-heading text-4xl lg:text-5xl font-800 text-brand-dark-magenta mb-4">Services Built to<br/><span class="text-brand-pink">e-Volve</span> Your Business</h2>
+        <p class="text-brand-gray-magenta text-lg">Comprehensive consulting solutions tailored to your unique business needs across corporate, legal, trucking, and medical industries.</p>
+      </div>
+
+      <!-- Service Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Service 1: Training -->
+        <div class="service-card reveal rounded-2xl p-8 relative group" data-glow>
+          <div class="absolute top-0 right-0 w-32 h-32 rounded-bl-full bg-gradient-to-bl from-brand-pink/5 to-transparent"></div>
+          <div class="w-14 h-14 rounded-2xl bg-brand-light-pink flex items-center justify-center mb-5 group-hover:bg-brand-pink/15 transition-colors duration-300">
+            <svg class="w-7 h-7 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-700 text-brand-dark-magenta mb-3">Training & Performance</h3>
+          <p class="text-brand-gray-magenta text-[15px]">Personalized sessions — online or in-person — covering both technical and soft skills to elevate your team's performance.</p>
+        </div>
+
+        <!-- Service 2: Employee Development -->
+        <div class="service-card reveal rounded-2xl p-8 relative group" data-glow>
+          <div class="absolute top-0 right-0 w-32 h-32 rounded-bl-full bg-gradient-to-bl from-brand-purple/5 to-transparent"></div>
+          <div class="w-14 h-14 rounded-2xl bg-brand-light-pink flex items-center justify-center mb-5 group-hover:bg-brand-pink/15 transition-colors duration-300">
+            <svg class="w-7 h-7 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-700 text-brand-dark-magenta mb-3">Employee Development</h3>
+          <p class="text-brand-gray-magenta text-[15px]">Talent assessments, skill gap analysis, and targeted development plans that unlock your team's full potential.</p>
+        </div>
+
+        <!-- Service 3: Business Strategy -->
+        <div class="service-card reveal rounded-2xl p-8 relative group" data-glow>
+          <div class="absolute top-0 right-0 w-32 h-32 rounded-bl-full bg-gradient-to-bl from-brand-pink/5 to-transparent"></div>
+          <div class="w-14 h-14 rounded-2xl bg-brand-light-pink flex items-center justify-center mb-5 group-hover:bg-brand-pink/15 transition-colors duration-300">
+            <svg class="w-7 h-7 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-700 text-brand-dark-magenta mb-3">Business Strategy</h3>
+          <p class="text-brand-gray-magenta text-[15px]">Strategic planning and consulting to optimize your operations, streamline processes, and drive measurable growth.</p>
+        </div>
+
+        <!-- Service 4: Form Development -->
+        <div class="service-card reveal rounded-2xl p-8 relative group" data-glow>
+          <div class="absolute top-0 right-0 w-32 h-32 rounded-bl-full bg-gradient-to-bl from-brand-purple/5 to-transparent"></div>
+          <div class="w-14 h-14 rounded-2xl bg-brand-light-pink flex items-center justify-center mb-5 group-hover:bg-brand-pink/15 transition-colors duration-300">
+            <svg class="w-7 h-7 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-700 text-brand-dark-magenta mb-3">Form Development</h3>
+          <p class="text-brand-gray-magenta text-[15px]">Custom templates and business forms designed to simplify your workflows and standardize your processes.</p>
+        </div>
+
+        <!-- Service 5: Process & Procedure -->
+        <div class="service-card reveal rounded-2xl p-8 relative group" data-glow>
+          <div class="absolute top-0 right-0 w-32 h-32 rounded-bl-full bg-gradient-to-bl from-brand-pink/5 to-transparent"></div>
+          <div class="w-14 h-14 rounded-2xl bg-brand-light-pink flex items-center justify-center mb-5 group-hover:bg-brand-pink/15 transition-colors duration-300">
+            <svg class="w-7 h-7 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-700 text-brand-dark-magenta mb-3">Process & Procedure</h3>
+          <p class="text-brand-gray-magenta text-[15px]">Comprehensive documentation and streamlining of your operational workflows for maximum efficiency and consistency.</p>
+        </div>
+
+        <!-- CTA Card -->
+        <div class="service-card reveal bg-gradient-to-br from-brand-dark-magenta to-brand-purple rounded-2xl p-8 text-white relative group flex flex-col justify-between" data-glow data-glow-dark>
+          <div class="absolute top-0 right-0 w-40 h-40 rounded-bl-full bg-white/5"></div>
+          <div class="absolute bottom-0 left-0 w-24 h-24 rounded-tr-full bg-white/5"></div>
+          <div>
+            <h3 class="font-heading text-2xl font-700 mb-3">Ready to<br/>e-Volve?</h3>
+            <p class="text-white/70 text-[15px] mb-6">Let's discuss how we can transform your business operations and drive real results.</p>
+          </div>
+          <a href="#consultation" class="inline-flex items-center gap-2 bg-white text-brand-dark-magenta font-semibold px-6 py-3 rounded-full text-sm hover:bg-brand-light-pink transition-colors duration-200 w-fit focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
+            Get Started
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="py-24 lg:py-32 bg-brand-light-pink relative grain overflow-hidden">
+    <!-- Background decorations -->
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full opacity-[0.04]" style="background: radial-gradient(circle, #872b97 0%, transparent 70%);"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: Visual -->
+        <div class="reveal relative">
+          <div class="relative">
+            <!-- Abstract composition instead of people -->
+            <div class="bg-gradient-to-br from-brand-dark-magenta to-brand-purple rounded-3xl p-1">
+              <div class="bg-brand-dark-magenta rounded-[22px] p-10 lg:p-14 relative overflow-hidden">
+                <!-- Grid pattern inside -->
+                <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(255,102,196,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,102,196,0.3) 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+                <!-- Stats composition -->
+                <div class="relative z-10 space-y-8">
+                  <div class="flex items-end gap-4">
+                    <span class="font-heading text-7xl lg:text-8xl font-800 text-brand-pink leading-none">20+</span>
+                    <span class="text-white/60 text-lg pb-2">Years of<br/>Proven Success</span>
+                  </div>
+                  <div class="h-px bg-gradient-to-r from-brand-pink/40 to-transparent"></div>
+                  <div class="grid grid-cols-2 gap-6">
+                    <div>
+                      <span class="font-heading text-3xl font-700 text-white">4</span>
+                      <p class="text-white/50 text-sm mt-1">Industries Served</p>
+                    </div>
+                    <div>
+                      <span class="font-heading text-3xl font-700 text-white">5</span>
+                      <p class="text-white/50 text-sm mt-1">Core Service Areas</p>
+                    </div>
+                    <div>
+                      <span class="font-heading text-3xl font-700 text-white">365</span>
+                      <p class="text-white/50 text-sm mt-1">Days Committed</p>
+                    </div>
+                    <div>
+                      <span class="font-heading text-3xl font-700 text-white">100%</span>
+                      <p class="text-white/50 text-sm mt-1">Client Focused</p>
+                    </div>
+                  </div>
+
+                  <!-- Arrows accent -->
+                  <div class="absolute -bottom-4 -right-4 w-24 opacity-20">
+                    <img src="e-Volve Logo/e-Volve Arrows/White Arrows.png" alt="" class="w-full" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text -->
+        <div class="reveal">
+          <span class="text-brand-pink font-semibold text-sm tracking-widest uppercase mb-3 block">About e-Volve</span>
+          <h2 class="font-heading text-4xl lg:text-5xl font-800 text-brand-dark-magenta mb-6 leading-tight">
+            Customer-Centricity<br/>Is Our <span class="text-brand-pink">Culture</span>
+          </h2>
+          <p class="text-brand-gray-magenta text-lg mb-6 leading-relaxed">
+            e-Volve, LLC is a client-focused support, training, and talent development company with over two decades of proven success across corporate, legal, trucking, and medical industries.
+          </p>
+          <p class="text-brand-gray-magenta mb-8 leading-relaxed">
+            Customer-centricity is engrained in our culture — it is at the heart of everything we do. We understand our clients' needs, deliver personalized experiences, and consistently go above and beyond what is required or expected.
+          </p>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-pink/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+              <p class="text-brand-dark-magenta font-medium text-[15px]">Microsoft Office Specialist Master Instructor & Expert Certified</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-pink/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+              <p class="text-brand-dark-magenta font-medium text-[15px]">Serving Corporate, Legal, Trucking & Medical Industries</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-pink/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+              <p class="text-brand-dark-magenta font-medium text-[15px]">Innovative Solutions Defined by Your Success</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== MEET THE CEO ==================== -->
+  <section id="ceo" class="py-24 lg:py-32 bg-white relative grain overflow-hidden">
+    <div class="absolute top-0 left-0 w-96 h-96 rounded-full opacity-[0.04]" style="background: radial-gradient(circle, #ff66c4 0%, transparent 70%);"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-brand-pink font-semibold text-sm tracking-widest uppercase mb-3 block">Leadership</span>
+        <h2 class="font-heading text-4xl lg:text-5xl text-brand-dark-magenta mb-4">Meet the <span class="text-brand-pink">CEO</span></h2>
+        <p class="text-brand-gray-magenta text-lg">The visionary force driving e-Volve's mission to transform businesses.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+        <!-- Left: Photo -->
+        <div class="lg:col-span-2 reveal">
+          <div class="relative max-w-sm mx-auto lg:mx-0">
+            <!-- Photo frame with gradient border -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand-pink to-brand-purple p-[3px]">
+              <div class="rounded-[21px] overflow-hidden">
+                <img src="e-Volve Logo/e-Volve_assets/Latonja Saffold Headshot.webp" alt="Latonja Saffold — CEO of e-Volve LLC" class="w-full aspect-[3/4] object-cover object-top" />
+                <!-- Subtle gradient overlay at bottom -->
+                <div class="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-brand-dark-magenta/60 to-transparent"></div>
+              </div>
+            </div>
+            <!-- Name plate -->
+            <div class="absolute bottom-6 left-6 right-6 z-10">
+              <h3 class="font-heading text-2xl text-white mb-0.5" style="-webkit-text-stroke: 0;">Latonja Saffold</h3>
+              <p class="text-brand-pink font-semibold text-sm tracking-wide">CEO & Founder</p>
+            </div>
+            <!-- Decorative arrows -->
+            <img src="e-Volve Logo/e-Volve Arrows/Pink Arrows.png" alt="" class="absolute -bottom-6 -right-6 w-20 opacity-[0.12] rotate-12 pointer-events-none" />
+          </div>
+
+          <!-- Education badges -->
+          <div class="mt-8 space-y-3 max-w-sm mx-auto lg:mx-0">
+            <div class="flex items-center gap-3 bg-brand-light-pink rounded-xl px-4 py-3 border border-brand-pink/10">
+              <div class="w-9 h-9 rounded-lg bg-brand-pink/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/></svg>
+              </div>
+              <div>
+                <p class="text-brand-dark-magenta font-semibold text-sm">MBA — Indiana Wesleyan University</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 bg-brand-light-pink rounded-xl px-4 py-3 border border-brand-pink/10">
+              <div class="w-9 h-9 rounded-lg bg-brand-purple/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/></svg>
+              </div>
+              <div>
+                <p class="text-brand-dark-magenta font-semibold text-sm">B.S. Psychology — Tennessee State University</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Bio -->
+        <div class="lg:col-span-3 reveal">
+          <h3 class="font-heading text-2xl lg:text-3xl text-brand-dark-magenta mb-6" style="-webkit-text-stroke: 0;">Visionary Leader & <span class="text-brand-pink">Business Strategist</span></h3>
+
+          <div class="space-y-4 text-brand-gray-magenta leading-relaxed">
+            <p>
+              With nearly two decades of experience in the technology sector and over a decade dedicated to talent development, Latonja Saffold stands as the driving force and visionary leader behind the success of e-Volve LLC Business Strategists & Consultants.
+            </p>
+            <p>
+              As a task-oriented and self-directed professional, Latonja excels in designing and implementing end-to-end learning strategies. Her unique skill set is showcased in her proficiency in leveraging contemporary leadership development models and technologies, demonstrating innovative solutions that set her apart in the industry.
+            </p>
+            <p>
+              Latonja's expertise extends across diverse areas, including change management, diversity initiatives, leadership development, and high-potential development programs. With roles as a training manager and training project manager, she has demonstrated her ability to lead and manage complex initiatives with finesse.
+            </p>
+            <p>
+              Clients seek Latonja for her creative flair, high energy, engaging personality, and finely-honed presentation skills. An authority in technology training, leadership development, and train-the-trainer sessions, her commitment to balancing individual needs with organizational goals has been pivotal to her success.
+            </p>
+          </div>
+
+          <!-- Key strengths -->
+          <div class="grid sm:grid-cols-2 gap-4 mt-8">
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-pink/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+              <p class="text-brand-dark-magenta font-medium text-[15px]">Change Management</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-pink/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+              <p class="text-brand-dark-magenta font-medium text-[15px]">Leadership Development</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-pink/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+              <p class="text-brand-dark-magenta font-medium text-[15px]">Executive Coaching</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-pink/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+              <p class="text-brand-dark-magenta font-medium text-[15px]">Instructional Design & eLearning</p>
+            </div>
+          </div>
+
+          <a href="#consultation" class="btn-primary text-white font-semibold px-8 py-3.5 rounded-full text-base inline-flex items-center gap-2 mt-10">
+            Book a Consultation with Latonja
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== EXPERTISE / PROFICIENCY ==================== -->
+  <section id="expertise" class="py-24 lg:py-32 bg-white relative grain">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-brand-pink font-semibold text-sm tracking-widest uppercase mb-3 block">Expertise</span>
+        <h2 class="font-heading text-4xl lg:text-5xl font-800 text-brand-dark-magenta mb-4">Areas of <span class="text-brand-pink">Proficiency</span></h2>
+        <p class="text-brand-gray-magenta text-lg">Deep expertise across the disciplines that matter most for organizational growth and transformation.</p>
+      </div>
+
+      <!-- Proficiency tags -->
+      <div class="flex flex-wrap justify-center gap-3 lg:gap-4 mb-20 reveal max-w-3xl mx-auto">
+        <span class="prof-tag bg-brand-light-pink text-brand-dark-magenta font-medium px-5 py-2.5 rounded-full text-[15px] cursor-default border border-brand-pink/10">Change Management</span>
+        <span class="prof-tag bg-brand-light-pink text-brand-dark-magenta font-medium px-5 py-2.5 rounded-full text-[15px] cursor-default border border-brand-pink/10">Project Management</span>
+        <span class="prof-tag bg-brand-light-pink text-brand-dark-magenta font-medium px-5 py-2.5 rounded-full text-[15px] cursor-default border border-brand-pink/10">Strategic Planning</span>
+        <span class="prof-tag bg-brand-light-pink text-brand-dark-magenta font-medium px-5 py-2.5 rounded-full text-[15px] cursor-default border border-brand-pink/10">Coaching & Mentoring</span>
+        <span class="prof-tag bg-brand-light-pink text-brand-dark-magenta font-medium px-5 py-2.5 rounded-full text-[15px] cursor-default border border-brand-pink/10">Training Delivery</span>
+        <span class="prof-tag bg-brand-light-pink text-brand-dark-magenta font-medium px-5 py-2.5 rounded-full text-[15px] cursor-default border border-brand-pink/10">Instructional Design</span>
+        <span class="prof-tag bg-brand-light-pink text-brand-dark-magenta font-medium px-5 py-2.5 rounded-full text-[15px] cursor-default border border-brand-pink/10">Onboarding</span>
+        <span class="prof-tag bg-brand-light-pink text-brand-dark-magenta font-medium px-5 py-2.5 rounded-full text-[15px] cursor-default border border-brand-pink/10">Performance Optimization</span>
+      </div>
+
+      <!-- Technical tools -->
+      <div class="reveal">
+        <h3 class="font-heading text-2xl font-700 text-brand-dark-magenta text-center mb-8">Technical Toolkit</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <div class="tech-item bg-brand-light-pink rounded-xl p-4 text-center border border-brand-pink/5">
+            <div class="w-10 h-10 mx-auto mb-2 rounded-lg bg-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5 text-brand-purple" viewBox="0 0 24 24" fill="currentColor"><path d="M21.17 2.06A13.1 13.1 0 0019 1.87a12.94 12.94 0 00-7 2.05 12.94 12.94 0 00-7-2 13.1 13.1 0 00-2.17.19C1.77 2.3.72 3.13.72 4.44v13.14c0 1.17.85 2.1 2.02 2.1.19 0 .37-.02.55-.06A11.58 11.58 0 015 19.37a11.5 11.5 0 016 1.68c1.79-1.05 3.83-1.68 6-1.68.52 0 1.04.04 1.55.12.18.04.36.06.55.06 1.17 0 2.02-.93 2.02-2.1V4.44c0-1.31-1.05-2.14-1.95-2.38zM11 17.33a13.5 13.5 0 00-5-.98c-.53 0-1.05.05-1.56.13-.08.02-.16.02-.24.02-.18 0-.3-.12-.3-.3V4.44c0-.2.14-.36.33-.4.49-.08.99-.12 1.5-.12 1.7 0 3.32.38 4.77 1.07v12.34zm10.1-1.13c0 .18-.12.3-.3.3-.08 0-.16 0-.24-.02A10.2 10.2 0 0019 16.35c-1.75 0-3.42.36-4.97 1.02V4.99c1.45-.69 3.07-1.07 4.77-1.07.51 0 1.01.04 1.5.12.19.04.33.2.33.4v11.76z"/></svg>
+            </div>
+            <span class="text-brand-dark-magenta font-medium text-xs">Microsoft 365</span>
+          </div>
+          <div class="tech-item bg-brand-light-pink rounded-xl p-4 text-center border border-brand-pink/5">
+            <div class="w-10 h-10 mx-auto mb-2 rounded-lg bg-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5 text-brand-pink" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+            </div>
+            <span class="text-brand-dark-magenta font-medium text-xs">SharePoint</span>
+          </div>
+          <div class="tech-item bg-brand-light-pink rounded-xl p-4 text-center border border-brand-pink/5">
+            <div class="w-10 h-10 mx-auto mb-2 rounded-lg bg-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5 text-brand-purple" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            </div>
+            <span class="text-brand-dark-magenta font-medium text-xs">Google Suite</span>
+          </div>
+          <div class="tech-item bg-brand-light-pink rounded-xl p-4 text-center border border-brand-pink/5">
+            <div class="w-10 h-10 mx-auto mb-2 rounded-lg bg-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5 text-brand-pink" viewBox="0 0 24 24" fill="currentColor"><path d="M15 8v8H5V8h10m1-2H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1V7c0-.55-.45-1-1-1zm4 0v12h2V6h-2zM1 18h2V6H1v12z"/></svg>
+            </div>
+            <span class="text-brand-dark-magenta font-medium text-xs">Captivate</span>
+          </div>
+          <div class="tech-item bg-brand-light-pink rounded-xl p-4 text-center border border-brand-pink/5">
+            <div class="w-10 h-10 mx-auto mb-2 rounded-lg bg-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5 text-brand-purple" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+            </div>
+            <span class="text-brand-dark-magenta font-medium text-xs">Teams & Zoom</span>
+          </div>
+          <div class="tech-item bg-brand-light-pink rounded-xl p-4 text-center border border-brand-pink/5">
+            <div class="w-10 h-10 mx-auto mb-2 rounded-lg bg-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5 text-brand-pink" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+            </div>
+            <span class="text-brand-dark-magenta font-medium text-xs">QuickBooks</span>
+          </div>
+        </div>
+        <p class="text-center text-brand-gray-magenta text-sm mt-6">+ Adobe/Nuance, Canva, OneDrive, Chrome River, HRMS/CRM Systems, AI Prompt Engineering & more</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== TAGLINE DIVIDER ==================== -->
+  <section class="relative py-20 bg-gradient-to-r from-brand-dark-magenta via-brand-purple to-brand-pink overflow-hidden grain">
+    <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 40px 40px;"></div>
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <img src="e-Volve Logo/e-Volve Arrows/White Arrows.png" alt="" class="w-16 mx-auto mb-6 opacity-40" />
+      <blockquote class="font-heading text-3xl lg:text-4xl font-700 text-white leading-tight">
+        "Get Comfortable Becoming Uncomfortable<br/><span class="text-brand-light-pink/80">~ Evolve ~</span>"
+      </blockquote>
+    </div>
+  </section>
+
+
+  <!-- ==================== CONSULTATION / BOOKING ==================== -->
+  <section id="consultation" class="py-24 lg:py-32 bg-white relative grain overflow-hidden">
+    <div class="absolute -bottom-32 -right-32 w-80 h-80 rounded-full opacity-[0.05]" style="background: radial-gradient(circle, #ff66c4, transparent 70%);"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <!-- Left: Info -->
+        <div class="reveal">
+          <span class="text-brand-pink font-semibold text-sm tracking-widest uppercase mb-3 block">Get Started</span>
+          <h2 class="font-heading text-4xl lg:text-5xl font-800 text-brand-dark-magenta mb-6 leading-tight">
+            Book Your<br/><span class="text-brand-pink">Consultation</span>
+          </h2>
+          <p class="text-brand-gray-magenta text-lg mb-8 leading-relaxed">
+            Take the first step toward transforming your business. Schedule a one-on-one consultation to discuss your goals, challenges, and how e-Volve can help you get to the next level.
+          </p>
+
+          <!-- Price -->
+          <div class="bg-brand-light-pink rounded-2xl p-6 border border-brand-pink/20 mb-8 shadow-md shadow-brand-pink/10">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-pink to-brand-purple flex items-center justify-center flex-shrink-0">
+                <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <span class="font-heading text-3xl font-800 text-brand-dark-magenta">$100</span>
+                <p class="text-brand-gray-magenta text-sm">Per consultation session</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Methods -->
+          <h3 class="font-heading text-lg font-700 text-brand-dark-magenta mb-4" style="-webkit-text-stroke: 0;">Accepted Payment Methods</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="payment-card rounded-xl p-4 flex items-center gap-3 shadow-sm" data-glow style="--radius: 12; --size: 180; --border: 1;">
+              <div class="w-10 h-10 rounded-lg bg-[#008CFF]/10 flex items-center justify-center flex-shrink-0">
+                <span class="text-[#008CFF] font-bold text-sm">V</span>
+              </div>
+              <div>
+                <span class="text-brand-dark-magenta font-semibold text-sm">Venmo</span>
+              </div>
+            </div>
+            <div class="payment-card rounded-xl p-4 flex items-center gap-3 shadow-sm" data-glow style="--radius: 12; --size: 180; --border: 1;">
+              <div class="w-10 h-10 rounded-lg bg-[#00D632]/10 flex items-center justify-center flex-shrink-0">
+                <span class="text-[#00D632] font-bold text-sm">$</span>
+              </div>
+              <div>
+                <span class="text-brand-dark-magenta font-semibold text-sm">Cash App</span>
+              </div>
+            </div>
+            <div class="payment-card rounded-xl p-4 flex items-center gap-3 shadow-sm" data-glow style="--radius: 12; --size: 180; --border: 1;">
+              <div class="w-10 h-10 rounded-lg bg-brand-purple/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>
+              </div>
+              <div>
+                <span class="text-brand-dark-magenta font-semibold text-sm">ACH Transfer</span>
+              </div>
+            </div>
+            <div class="payment-card rounded-xl p-4 flex items-center gap-3 shadow-sm" data-glow style="--radius: 12; --size: 180; --border: 1;">
+              <div class="w-10 h-10 rounded-lg bg-brand-dark-magenta/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-brand-dark-magenta" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z"/></svg>
+              </div>
+              <div>
+                <span class="text-brand-dark-magenta font-semibold text-sm">Square</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-brand-gray-magenta text-sm mt-6 italic">
+            * All in-person consultations must be scheduled in advance. A trip fee may apply.
+          </p>
+        </div>
+
+        <!-- Right: Contact Form -->
+        <div class="reveal">
+          <div class="bg-brand-light-pink rounded-3xl p-8 lg:p-10 shadow-xl shadow-brand-pink/10 border border-brand-pink/15">
+            <h3 class="font-heading text-2xl font-700 text-brand-dark-magenta mb-6">Request a Consultation</h3>
+            <form id="contactForm" class="space-y-5">
+              <div>
+                <label for="name" class="block text-brand-dark-magenta font-medium text-sm mb-1.5">Full Name</label>
+                <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl border border-brand-pink/20 bg-white text-brand-dark-magenta placeholder:text-brand-gray-magenta/50 focus:outline-none focus:border-brand-pink focus:ring-2 focus:ring-brand-pink/20 transition-all duration-200" placeholder="Your full name" />
+              </div>
+              <div>
+                <label for="email" class="block text-brand-dark-magenta font-medium text-sm mb-1.5">Email Address</label>
+                <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-brand-pink/20 bg-white text-brand-dark-magenta placeholder:text-brand-gray-magenta/50 focus:outline-none focus:border-brand-pink focus:ring-2 focus:ring-brand-pink/20 transition-all duration-200" placeholder="you@example.com" />
+              </div>
+              <div>
+                <label for="phone" class="block text-brand-dark-magenta font-medium text-sm mb-1.5">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 rounded-xl border border-brand-pink/20 bg-white text-brand-dark-magenta placeholder:text-brand-gray-magenta/50 focus:outline-none focus:border-brand-pink focus:ring-2 focus:ring-brand-pink/20 transition-all duration-200" placeholder="(555) 123-4567" />
+              </div>
+              <div>
+                <label for="service" class="block text-brand-dark-magenta font-medium text-sm mb-1.5">Service Interested In</label>
+                <select id="service" name="service" class="w-full px-4 py-3 rounded-xl border border-brand-pink/20 bg-white text-brand-dark-magenta focus:outline-none focus:border-brand-pink focus:ring-2 focus:ring-brand-pink/20 transition-all duration-200 appearance-none" style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238a6d7c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 12px center;">
+                  <option value="">Select a service...</option>
+                  <option value="training">Training & Performance</option>
+                  <option value="development">Employee Development</option>
+                  <option value="strategy">Business Strategy</option>
+                  <option value="forms">Form Development</option>
+                  <option value="process">Process & Procedure</option>
+                  <option value="other">Other / General Inquiry</option>
+                </select>
+              </div>
+              <div>
+                <label for="message" class="block text-brand-dark-magenta font-medium text-sm mb-1.5">Tell Us About Your Needs</label>
+                <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-xl border border-brand-pink/20 bg-white text-brand-dark-magenta placeholder:text-brand-gray-magenta/50 focus:outline-none focus:border-brand-pink focus:ring-2 focus:ring-brand-pink/20 transition-all duration-200 resize-none" placeholder="Briefly describe your business goals or challenges..."></textarea>
+              </div>
+              <button type="submit" class="btn-primary w-full text-white font-semibold py-3.5 rounded-xl text-base">
+                Submit Request
+              </button>
+              <p class="text-brand-gray-magenta text-xs text-center">We'll respond within 1 business day to schedule your session.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== CONTACT / FOOTER ==================== -->
+  <footer id="contact" class="bg-brand-dark-magenta text-white relative grain overflow-hidden">
+    <!-- Top section -->
+    <div class="py-16 lg:py-20 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <!-- Brand -->
+          <div class="lg:col-span-1">
+            <img src="e-Volve Logo/Updated Logo/Pink & White.png" alt="e-Volve LLC" class="h-16 w-auto mb-5" />
+            <p class="text-white/50 text-sm leading-relaxed mb-6">
+              Innovative solutions that drive your business' success — as defined by you.
+            </p>
+            <!-- Social -->
+            <div class="flex gap-3">
+              <a href="https://facebook.com/102949622436361" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-pink/20 flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-pink" aria-label="Facebook">
+                <svg class="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+              <a href="https://instagram.com/evolvenextlevel/" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-pink/20 flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-pink" aria-label="Instagram">
+                <svg class="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              </a>
+              <a href="https://linkedin.com/company/97211658" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-pink/20 flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-pink" aria-label="LinkedIn">
+                <svg class="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="https://youtube.com/channel/UCnyfpNxPpD6gTw3qEDdAqlw" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-pink/20 flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-pink" aria-label="YouTube">
+                <svg class="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="font-heading text-lg font-700 mb-5">Quick Links</h4>
+            <ul class="space-y-3">
+              <li><a href="#services" class="text-white/50 hover:text-brand-pink transition-colors duration-200 text-sm focus-visible:outline-2 focus-visible:outline-brand-pink">Services</a></li>
+              <li><a href="#about" class="text-white/50 hover:text-brand-pink transition-colors duration-200 text-sm focus-visible:outline-2 focus-visible:outline-brand-pink">About Us</a></li>
+              <li><a href="#ceo" class="text-white/50 hover:text-brand-pink transition-colors duration-200 text-sm focus-visible:outline-2 focus-visible:outline-brand-pink">Leadership</a></li>
+              <li><a href="#expertise" class="text-white/50 hover:text-brand-pink transition-colors duration-200 text-sm focus-visible:outline-2 focus-visible:outline-brand-pink">Expertise</a></li>
+              <li><a href="#consultation" class="text-white/50 hover:text-brand-pink transition-colors duration-200 text-sm focus-visible:outline-2 focus-visible:outline-brand-pink">Book Consultation</a></li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h4 class="font-heading text-lg font-700 mb-5">Services</h4>
+            <ul class="space-y-3">
+              <li><a href="#services" class="text-white/50 hover:text-brand-pink transition-colors duration-200 text-sm focus-visible:outline-2 focus-visible:outline-brand-pink">Training & Performance</a></li>
+              <li><a href="#services" class="text-white/50 hover:text-brand-pink transition-colors duration-200 text-sm focus-visible:outline-2 focus-visible:outline-brand-pink">Employee Development</a></li>
+              <li><a href="#services" class="text-white/50 hover:text-brand-pink transition-colors duration-200 text-sm focus-visible:outline-2 focus-visible:outline-brand-pink">Business Strategy</a></li>
+              <li><a href="#services" class="text-white/50 hover:text-brand-pink transition-colors duration-200 text-sm focus-visible:outline-2 focus-visible:outline-brand-pink">Form Development</a></li>
+              <li><a href="#services" class="text-white/50 hover:text-brand-pink transition-colors duration-200 text-sm focus-visible:outline-2 focus-visible:outline-brand-pink">Process & Procedure</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h4 class="font-heading text-lg font-700 mb-5">Contact</h4>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-pink flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                <span class="text-white/50 text-sm">Indianapolis, Indiana<br/>United States</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-pink flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-white/50 text-sm">Mon - Fri: 9:00 AM - 5:00 PM<br/>Closed major US holidays</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="py-6">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/30 text-sm">&copy; 2025 e-Volve, LLC. All rights reserved.</p>
+        <p class="text-white/30 text-xs">Business Strategists & Consultants | Indianapolis, IN</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- tsParticles CDN (v2 stable) -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js"></script>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // Initialize particles
+    tsParticles.load("hero-particles", {
+      background: { color: { value: "transparent" } },
+      fullScreen: { enable: false, zIndex: 1 },
+      fpsLimit: 120,
+      particles: {
+        color: { value: ["#ff66c4", "#872b97", "#c44daa"] },
+        move: {
+          enable: true,
+          direction: "none",
+          speed: { min: 0.2, max: 0.8 },
+          straight: false,
+          outModes: { default: "out" },
+        },
+        number: { value: 80, density: { enable: true, area: 900 } },
+        opacity: {
+          value: { min: 0.15, max: 0.55 },
+          animation: { enable: true, speed: 1.5, minimumValue: 0.1, sync: false },
+        },
+        size: {
+          value: { min: 1, max: 3.5 },
+        },
+        links: {
+          enable: true,
+          distance: 120,
+          color: "#ff66c4",
+          opacity: 0.08,
+          width: 1,
+        },
+        twinkle: {
+          particles: { enable: true, frequency: 0.03, opacity: 0.8, color: { value: "#ff66c4" } },
+        },
+      },
+      detectRetina: true,
+    });
+  </script>
+
+  <script>
+    // Glow card pointer tracking
+    document.querySelectorAll('[data-glow]').forEach(card => {
+      // Skip nested glow children
+      if (card.parentElement && card.parentElement.hasAttribute('data-glow')) return;
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--glow-x', x + 'px');
+        card.style.setProperty('--glow-y', y + 'px');
+        card.style.setProperty('--glow-opacity', '1');
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--glow-opacity', '0');
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // Nav scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('nav-scrolled', window.scrollY > 40);
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      menuOverlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenuFn() {
+      mobileMenu.classList.remove('open');
+      menuOverlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', openMenu);
+    closeMenu.addEventListener('click', closeMenuFn);
+    menuOverlay.addEventListener('click', closeMenuFn);
+    mobileLinks.forEach(link => link.addEventListener('click', closeMenuFn));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Form submission handler (placeholder)
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.textContent = 'Request Sent!';
+      btn.style.background = 'linear-gradient(135deg, #872b97, #4a1a3d)';
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        this.reset();
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>
